@@ -309,16 +309,3 @@
 <!-- ===== 新增功能結束 ===== -->
 </body>
 </html>
-/* ===== 新增設計：卡片滑鼠移過去會放大 ===== */
-/* 功能說明：成員、專輯、演出卡片，滑鼠移上去時會放大、往上浮，並出現陰影 */
-
-/* 先讓卡片的變化是「平滑」的，不會突然跳一下 */
-.card, .media, .event {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-/* :hover 代表「滑鼠正移在上面」的時候 */
-.card:hover, .media:hover, .event:hover {
-  transform: translateY(-10px) scale(1.08); /* 往上浮 10px，並放大到 1.08 倍 */
-  box-shadow: 0 16px 32px rgba(0,0,0,0.4); /* 加陰影，看起來像浮起來 */
-}
