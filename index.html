@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ONE OK ROCK — 介紹網站（期中報告風格）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <h1 class="brand">ONE OK ROCK</h1>
+    <nav>
+      <a href="#members">成員</a>
+      <a href="#albums">音樂</a>
+      <a href="#events">演出</a>
+      <a href="#social">社群</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO: large red color block with band photo (gray placeholder) -->
+<section class="hero-block">
+  <div class="hero-content">
+    <div class="hero-title">
+      <h2>ONE OK ROCK</h2>
+      <p class="subtitle">日本搖滾樂團 — 介紹與作品總覽</p>
+    </div>
+    <div class="hero-image">
+      <img src="https://innews.com.tw/wp-content/uploads/2023/06/%EF%BC%AF%EF%BC%AE%EF%BC%A5-%EF%BC%AF%EF%BC%AB-%EF%BC%B2%EF%BC%AF%EF%BC%A3%EF%BC%AB-%E8%87%89%E6%9B%B8-1.jpeg" alt="Band photo placeholder">
+    </div>
+  </div>
+</section>
+
+<!-- Red separator bar -->
+<div class="sep red"></div>
+
+<!-- Members section: each in a white card on black background -->
+<section id="members" class="section dark-block">
+  <div class="container">
+    <h2 class="section-title">成員介紹</h2>
+    <div class="cards">
+      <article class="card">
+        <img src="https://oneokrock2017.wordpress.com/wp-content/uploads/2017/01/oor6.jpg" alt="Member 1">
+        <h3>Taka（主唱）</h3>
+        <p>主唱 & 詞曲演繹者</p>
+      </article>
+      <article class="card">
+        <img src="https://i.pinimg.com/736x/fe/af/0e/feaf0e2b23862ba84f418429b6fa9f12.jpg" alt="Member 2">
+        <h3>Toru（吉他）</h3>
+        <p>主吉他手 & 編曲</p>
+      </article>
+      <article class="card">
+        <img src="https://i.pinimg.com/1200x/78/92/57/789257afdf0085aaabeb16acbf7821b5.jpg" alt="Member 3">
+        <h3>Ryota（貝斯）</h3>
+        <p>貝斯手</p>
+      </article>
+      <article class="card">
+        <img src="https://i.pinimg.com/736x/41/9e/14/419e148fdf8fc0b99f56ea4ff982b414.jpg" alt="Member 4">
+        <h3>Tomoya（鼓手）</h3>
+        <p>鼓手</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="sep white"></div>
+
+<!-- Albums section: light block with red headings -->
+<section id="albums" class="section light-block">
+  <div class="container">
+    <h2 class="section-title red-text">音樂作品</h2>
+    <div class="grid">
+      <div class="media">
+        <img src="https://i.pinimg.com/736x/45/93/ba/4593ba3b9945a9d22ad9cbaeebbedfd2.jpg" alt="Album 1">
+        <h4>Luxury Disease</h4>
+      </div>
+      <div class="media">
+        <img src="https://i.pinimg.com/1200x/69/58/50/6958506a4ece56535f9290ed7d82f9fe.jpg" alt="Album 2">
+        <h4>人生×僕=</h4>
+      </div>
+      <div class="media">
+        <img src="https://i.pinimg.com/736x/6f/76/d2/6f76d2c78cb57c5d5bf63ec6f2ba2eb2.jpg" alt="Album 3">
+        <h4>Niche Syndrome</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep red"></div>
+
+<style>
+  #members .card, #albums .media { cursor: pointer; }
+  #members .card img, #albums .media img { cursor: zoom-in; }
+  #infoBox {
+    display: none;
+    margin: 16px auto;
+    max-width: 720px;
+    padding: 12px 16px;
+    background: #fff;
+    color: #141414;
+    border-left: 4px solid #d62828;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  #infoBox button {
+    margin: 8px 6px 0 0;
+    padding: 5px 10px;
+    border: 0;
+    background: #d62828;
+    color: #fff;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  #infoBox button.dark { background: #222; }
+</style>
+
+<div id="infoBox">
+  <div id="infoText"></div>
+  <button type="button" onclick="openImgWin(curKey, curImg, curTitle)">置中開窗</button>
+  <button type="button" class="dark" onclick="closeImgWin(curKey)">關閉此圖</button>
+  <button type="button" class="dark" onclick="closeAllImgWin()">全部關閉</button>
+  <button type="button" class="dark" onclick="infoBox.style.display='none'">收合</button>
+</div>
+
+<script>
+  const winList = {};
+  let curKey = '', curImg = '', curTitle = '';
+
+  function openImgWin(key, src, title) {
+    if (!src) return;
+    const w = 760, h = 620;
+    const left = Math.round((screen.width - w) / 2);
+    const top = Math.round((screen.height - h) / 2);
+    const page = `<!doctype html><title>${title}</title><body style="margin:0;background:#111;display:flex;align-items:center;justify-content:center;height:100vh"><img src="${src}" style="max-width:95vw;max-height:92vh;object-fit:contain"></body>`;
+    const url = URL.createObjectURL(new Blob([page], { type: 'text/html' }));
+
+    if (winList[key] && !winList[key].closed) {
+      winList[key].location.href = url;
+      winList[key].moveTo(left, top);
+      winList[key].focus();
+      return;
+    }
+    winList[key] = window.open(url, 'win_' + key, `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes`);
+  }
+
+  function closeImgWin(key) {
+    if (winList[key] && !winList[key].closed) winList[key].close();
+    delete winList[key];
+  }
+
+  function closeAllImgWin() {
+    for (const k in winList) closeImgWin(k);
+  }
+
+  document.querySelectorAll('#members .card, #albums .media').forEach((item, i) => {
+    const key = 'p' + i;
+    const title = item.querySelector('h3, h4')?.textContent.trim() || '';
+    const src = item.querySelector('img')?.src || '';
+    const detail = item.dataset.detail || title;
+
+    item.addEventListener('click', () => {
+      curKey = key; curImg = src; curTitle = title;
+      infoText.textContent = detail;
+      infoBox.style.display = 'block';
+    });
+
+    const img = item.querySelector('img');
+    if (img) {
+      img.addEventListener('click', (e) => {
+        e.stopPropagation();
+        curKey = key; curImg = src; curTitle = title;
+        infoText.textContent = detail;
+        infoBox.style.display = 'block';
+        openImgWin(key, src, title);
+      });
+    }
+  });
+</script>
+
+<!-- Events -->
+<section id="events" class="section dark-block">
+  <div class="container">
+    <h2 class="section-title">演唱活動</h2>
+    <div class="events-grid">
+      <div class="event">
+        <img src="https://media.nownews.com/nn_media/thumbnail/2025/09/1758859406751-76d3d10cd40849bc806fc6a8ed25cd06-800x800.webp?unShow=false" alt="Event 1">
+        <h4>2026 World Tour</h4>
+      </div>
+      <div class="event">
+        <img src="https://i.pinimg.com/1200x/4b/f8/2f/4bf82fdc9da2cb565f33ef633a6278e7.jpg" alt="Event 2">
+        <h4>Live in Japan</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep white"></div>
+
+<!-- Social -->
+<section id="social" class="section light-block">
+  <div class="container">
+    <h2 class="section-title red-text">社群連結</h2>
+    <div class="social-row">
+      <a href="https://www.youtube.com/channel/UCzycs8MqvIY4nXWwS-v4J9g" target="_blank" rel="noopener noreferrer"><img src="https://i.pinimg.com/1200x/0b/ac/de/0bacde70251f7b63bc36ff934c09d8f6.jpg" alt="ONE OK ROCK YouTube"></a>
+      <a href="https://www.instagram.com/oneokrockofficial?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer"><img src="https://i.pinimg.com/736x/2a/89/e0/2a89e07fafe7d0f1cc5e2c968c1012d4.jpg" alt="ONE OK ROCK Instagram"></a>
+      <a href="https://open.spotify.com/artist/7k73EtZwoPs516ZxE72KsO" target="_blank" rel="noopener noreferrer"><img src="https://i.pinimg.com/736x/cb/65/e8/cb65e80c61f2e534ca47d11cd78fc5fd.jpg" alt="ONE OK ROCK Spotify"></a>
+    </div>
+  </div>
+</section>
+<!-- ===== 新增功能：隨機推薦歌曲 ===== -->
+<!-- 功能說明：按按鈕後，從歌曲清單裡隨機選一首顯示出來 -->
+<section id="recommend" class="section dark-block">
+  <div class="container" style="text-align:center;">
+    <h2 class="section-title">今日推薦歌曲</h2>
+    <p style="color:#ccc; margin-bottom:20px;">不知道先聽哪一首？按按鈕讓網站幫你選！</p>
+
+    <!-- 顯示推薦結果的地方，一開始先顯示提示文字 -->
+    <div id="songBox" style="background:#1a1a1a; border-left:4px solid var(--red); padding:20px; max-width:520px; margin:0 auto 20px;">
+      <h3 id="songName" style="margin-bottom:8px;">還沒選歌</h3>
+      <p id="songDesc" style="color:#aaa; font-size:14px;">按下下面的按鈕開始</p>
+    </div>
+
+    <!-- 點擊後執行隨機選歌 -->
+    <button id="songBtn" style="background:var(--red); color:#fff; border:none; padding:12px 28px; font-size:16px; border-radius:6px; cursor:pointer;">
+      🎵 隨機推薦一首
+    </button>
+  </div>
+</section>
+
+<script>
+  // 歌曲清單：每一首有歌名 name 和介紹 desc，想加歌就照格式往下加
+  const songs = [
+    { name: 'Wherever you are', desc: '經典抒情歌，婚禮上也常聽到' },
+    { name: 'The Beginning', desc: '電影《神劍闖江湖》主題曲，熱血代表作' },
+    { name: 'Wasted Nights', desc: '電影《王者天下》主題曲，氣勢磅礴' },
+    { name: 'Stand Out Fit In', desc: '鼓勵做自己，歌詞很有共鳴' },
+    { name: 'Renegades', desc: '與 Ed Sheeran 合作創作，節奏強烈' },
+    { name: 'Clock Strikes', desc: '現場演出必唱，副歌很洗腦' },
+    { name: 'Mighty Long Fall', desc: '電影《神劍闖江湖》續集主題曲' },
+    { name: 'We Are', desc: 'NHK 青少年節目主題曲，充滿希望感' }
+  ];
+
+  // 找到按鈕和顯示文字的地方
+  const songBtn = document.getElementById('songBtn');
+  const songName = document.getElementById('songName');
+  const songDesc = document.getElementById('songDesc');
+
+  // 點擊按鈕時，隨機選一首歌顯示
+  songBtn.addEventListener('click', function () {
+    // Math.random() 產生 0~1 的隨機小數，乘上歌曲數量後取整數，得到隨機編號
+    const index = Math.floor(Math.random() * songs.length);
+    songName.textContent = songs[index].name;  // 顯示歌名
+    songDesc.textContent = songs[index].desc;  // 顯示介紹
+  });
+</script>
+<!-- ===== 新增功能結束 ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>© 2024 ONE OK ROCK 介紹網站。版權所有。</p>
+  </div>
+</footer>
+<!-- ===== 新增功能：回到頂部按鈕 ===== -->
+<!-- 功能說明：網頁往下滑超過 300px 時，右下角會出現紅色圓形按鈕，點擊後平滑捲回最上面 -->
+<style>
+  /* 回到頂部按鈕的外觀 */
+  #topBtn {
+    display: none;              /* 一開始先隱藏，捲動後才出現 */
+    position: fixed;            /* 固定在畫面上，不跟著網頁捲動 */
+    right: 20px;                /* 距離右邊 20px */
+    bottom: 20px;               /* 距離下面 20px */
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;         /* 50% 會變成圓形 */
+    background: var(--red);     /* 用網站原本的紅色，跟整體配色一致 */
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;            /* 滑鼠移上去變成手指 */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4); /* 加一點陰影，比較立體 */
+    z-index: 99;                /* 讓按鈕浮在其他內容上面 */
+  }
+  #topBtn:hover {
+    background: #c1121f;        /* 滑鼠移上去時，紅色變深一點 */
+  }
+</style>
+
+<button id="topBtn" title="回到頂部">↑</button>
+
+<script>
+  // 找到上面那顆按鈕，存進變數 topBtn
+  const topBtn = document.getElementById('topBtn');
+
+  // 監聽網頁捲動：捲超過 300px 就顯示按鈕，回到上面就隱藏
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 300) {
+      topBtn.style.display = 'block';  // 顯示按鈕
+    } else {
+      topBtn.style.display = 'none';   // 隱藏按鈕
+    }
+  });
+
+  // 點擊按鈕時，平滑捲回網頁最上面
+  topBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+<!-- ===== 新增功能結束 ===== -->
+</body>
+</html>
+/* ===== 新增設計：卡片滑鼠移過去會放大 ===== */
+/* 功能說明：成員、專輯、演出卡片，滑鼠移上去時會放大、往上浮，並出現陰影 */
+
+/* 先讓卡片的變化是「平滑」的，不會突然跳一下 */
+.card, .media, .event {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* :hover 代表「滑鼠正移在上面」的時候 */
+.card:hover, .media:hover, .event:hover {
+  transform: translateY(-10px) scale(1.08); /* 往上浮 10px，並放大到 1.08 倍 */
+  box-shadow: 0 16px 32px rgba(0,0,0,0.4); /* 加陰影，看起來像浮起來 */
+}
